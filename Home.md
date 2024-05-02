@@ -5,4 +5,6 @@ This is a 3D, Multiplayer game built in [Unity](https://unity.com/) using C# scr
 
 We modelled the [Merchant Venturers Building](https://www.bristol.ac.uk/university/anti-racism-at-bristol/university-slavery/mvb-historical-context-report/mvb/) in [Maya](https://www.autodesk.co.uk/products/maya/overview?term=1-YEAR&tab=subscription)
 
+We used [Substance Painter](https://www.adobe.com/products/substance3d/apps/painter.html?sdid=JZBJVTGW&mv=search&mv2=paidsearch&gad_source=1&gclid=CjwKCAjw88yxBhBWEiwA7cm6pWxzd7EmLZmiU2TXG9AjBzz4opbpaWunJPQmK6orWu33C65WpZQjphoCyPgQAvD_BwE) to do the horrible texture in our game.
+
 Please read these documents as a reference to understand the existing code to aid contributions you may want to make here.
