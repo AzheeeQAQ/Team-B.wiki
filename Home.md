@@ -10,3 +10,14 @@ We used [Substance Painter](https://www.adobe.com/products/substance3d/apps/pain
 Please read these documents as a reference to understand the existing code to aid contributions you may want to make here.
 
 [Existing Code](https://github.com/Jordan-Teaching-Technologist/Team-B/wiki/Existing-Code)
+
+[Modelling Stuff](https://github.com/Jordan-Teaching-Technologist/Team-B/wiki/Modelling-Stuff)
+
+[Further Contribution Rules](https://github.com/Jordan-Teaching-Technologist/Team-B/wiki/Further-Contribution-Rules)
+
+
+Useful Official References:
+
+[Photon Networking Unity Doc](https://doc.photonengine.com/pun/current/getting-started/pun-intro)
+
+[Unity Scripting Reference](https://docs.unity3d.com/ScriptReference/index.html)
