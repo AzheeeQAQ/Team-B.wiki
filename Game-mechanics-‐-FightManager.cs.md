@@ -1,0 +1,1 @@
+This script is the core script that handles the logic of the game, all the mechanics about the game are in this script.
