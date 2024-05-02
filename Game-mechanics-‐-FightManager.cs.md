@@ -24,7 +24,7 @@ byte interestGroup;
 This is an attribute that every character has, and to simplify the code.
 1. First, determine if they are a human player by `_humanPlayerActorNumbers.Contains(PhotonNetwork.LocalPlayer.ActorNumber)`. 
 
-2. Then to get their respective spawnPoints. 
+2. Then to get their respective spawnPoint, and get their Transform component by `spawnPos = spawnPoint.position`;. 
 
 3. Finally, the character instantiates by `playerObject = PhotonNetwork.Instantiate(prefabName, spawnPos, Quaternion.identity); `
 
@@ -59,3 +59,5 @@ This is an attribute that every character has, and to simplify the code.
 This is how the character is instantiated.
 
 ## SkillBalls generation
+
+## RPCs
