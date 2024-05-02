@@ -1,0 +1,13 @@
+# The existing code is for a multiplayer online capture game based on Photon Networking Unity.
+## Table of Content:
+### Code Script Section:
+1. UI management and application - Located `../Assert/Script/UIEvents` folder
+2. Player Controller and Skill management - Located `../Assert/Script/Player` folder
+3. Game mechanics and role assignments
+4. Environment interactions - Located `../Assert/Script/Environment` folder
+5. Useful script - Located `../Assert/Script/Gamemanager` folder
+
+### Modelling Section:
+
+
+### For further contribution please ready all the content above and see
