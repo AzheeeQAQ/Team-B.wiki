@@ -21,3 +21,41 @@ string prefabName;
 byte interestGroup;
 ```
 
+This is an attribute that every character has, and to simplify the code.
+1. First, determine if they are a human player by `_humanPlayerActorNumbers.Contains(PhotonNetwork.LocalPlayer.ActorNumber)`. 
+
+2. Then to get their respective spawnPoints. 
+
+3. Finally, the character instantiates by `playerObject = PhotonNetwork.Instantiate(prefabName, spawnPos, Quaternion.identity); `
+
+4. Remaining to carry out their mini-map setup has Cinimachine the virtual camera to follow, assigning different voice channels as well as player names to display.
+
+``` C#
+        // minimap icon display
+        _miniMapPhotonView.RPC("AddPlayerIconRPC", RpcTarget.All, playerObject.GetComponent<PhotonView>().ViewID);
+
+        if (_humanPlayerActorNumbers.Contains(PhotonNetwork.LocalPlayer.ActorNumber))
+        {
+            SetupHumanCamera(playerObject);
+        }
+
+        // camera follow
+        _vc.Follow = playerObject.transform.Find("PlayerRoot").transform;
+
+        // display the player name
+        PlayerNameDisplay nameDisplay = playerObject.GetComponentInChildren<PlayerNameDisplay>();
+        if (nameDisplay != null)
+        {
+            nameDisplay.photonView.RPC("SetPlayerNameRPC", RpcTarget.AllBuffered, playerName);
+        }
+
+        // voice channel interest group
+        Recorder recorder = playerObject.GetComponent<Recorder>();
+        if (recorder != null)
+        {
+            recorder.InterestGroup = interestGroup;
+        }
+```
+This is how the character is instantiated.
+
+## SkillBalls generation
