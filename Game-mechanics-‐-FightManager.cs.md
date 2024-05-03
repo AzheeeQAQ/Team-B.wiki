@@ -58,6 +58,106 @@ This is an attribute that every character has, and to simplify the code.
 ```
 This is how the character is instantiated.
 
+## End Game Conditions
+### Implementation Details
+The game ending conditions are also managed by the `FightManager` script, monitoring the game state and determining when the game should end.
+#### Countdown Timer:
+* The game has a countdown timer set to 180 seconds (3 minutes).
+* The timer decreases by 1 second every second until it reaches 0.
+* When the countdown timer reaches 0, the game ends.
+#### Target Score:
+* Each time the Cheese player dies, the target score decreases by 1.
+* Each time the target score decreases, the current score increases by 1.
+* When the target score reaches 0, indicating that all Cheese players have been defeated, the game ends.
+#### Handle Game End:
+* The `HandleGameEnd` method is called when either the countdown timer reaches 0 or the target score reaches 0.
+* This method takes a boolean parameter `isHumanWin` to determine the outcome of the game. If `isHumanWin` is true, it means the Human players have won; otherwise, the Cheese players have won.
+* The method closes all UI elements, displays the appropriate win or loss UI based on the outcome, and ends the game for the local player by invoking the `endGame` method on the appropriate player controller.
+* Finally, the method sets the cursor to be visible and unlocks its movement.
+### Sample Code
+``` C#
+// Countdown timer coroutine
+IEnumerator CountdownTimerCoroutine()
+{
+    while (countdownTimer > 0 && !_gameOver)
+    {
+        yield return new WaitForSeconds(1f);
+        countdownTimer -= 1f;
+        photonView.RPC("UpdateCountdownTimerRPC", RpcTarget.All, countdownTimer);
+
+        if (countdownTimer <= 0)
+        {
+            _isHumanWin = false;
+            HandleGameEnd(false);
+            yield break;
+        }
+    }
+}
+
+// Method to handle game end
+private void HandleGameEnd(bool isHumanWin)
+{
+    if (_gameOver) return;
+
+    _gameOver = true;
+    _isHumanWin = isHumanWin;
+
+    photonView.RPC("EndGame", RpcTarget.All, isHumanWin);
+}
+
+// RPC method to end the game
+[PunRPC]
+private void EndGame(bool isHumanWin)
+{
+    Game.uiManager.CloseAllUI();
+
+    // Display appropriate win/loss UI based on the outcome
+    if (isHumanWin)
+    {
+        if (_humanPlayerActorNumbers.Contains(PhotonNetwork.LocalPlayer.ActorNumber))
+        {
+            Game.uiManager.ShowUI<WinUI>("WinUI");
+        }
+        else
+        {
+            Game.uiManager.ShowUI<LossUI>("LossUI");
+        }
+    }
+    else
+    {
+        if (_humanPlayerActorNumbers.Contains(PhotonNetwork.LocalPlayer.ActorNumber))
+        {
+            Game.uiManager.ShowUI<LossUI>("LossUI");
+        }
+        else
+        {
+            Game.uiManager.ShowUI<WinUI>("WinUI");
+        }
+    }
+
+    // End the game for the local player
+    if (_localPlayer != null)
+    {
+        if (_localPlayer.CompareTag("Player"))
+        {
+            ThirdPersonController humanController = _localPlayer.GetComponent<ThirdPersonController>();
+            if (humanController != null) humanController.endGame();
+        }
+        else if (_localPlayer.CompareTag("Target"))
+        {
+            CheeseThirdPerson cheeseController = _localPlayer.GetComponent<CheeseThirdPerson>();
+            if (cheeseController != null) cheeseController.endGame();
+        }
+    }
+
+    // Set cursor to visible and unlock its movement
+    Cursor.lockState = CursorLockMode.None;
+    Cursor.visible = true;
+}
+```
+### Considerations
+When implementing end game conditions, ensure that the game provides clear feedback to players about the outcome and gracefully transitions to the appropriate UI state. Additionally, consider balancing factors such as timer duration and target score to create engaging gameplay experiences.
+
 ## SkillBalls generation
 
 ## RPCs
