@@ -8,7 +8,7 @@
 5. Useful script - Located `../Assert/Script/Gamemanager` folder
 
 ### Modelling Section:
-1. [The MVB modelling and horrible texture](https://github.com/Jordan-Teaching-Technologist/Team-B/tree/model/model)
+1. [The MVB modelling](https://github.com/Jordan-Teaching-Technologist/Team-B/wiki/Modelling-Stuff)
 2. [The character modelling and animation](https://github.com/Jordan-Teaching-Technologist/Team-B/tree/model/model/character)
 
 ### For further contribution please ready all the content above and see
