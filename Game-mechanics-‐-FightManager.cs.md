@@ -159,5 +159,51 @@ private void EndGame(bool isHumanWin)
 When implementing end game conditions, ensure that the game provides clear feedback to players about the outcome and gracefully transitions to the appropriate UI state. Additionally, consider balancing factors such as timer duration and target score to create engaging gameplay experiences.
 
 ## SkillBalls generation
-
+### Overview
+In the game, SkillBalls are critical items that provide various skills to players. These items are periodically generated and strategically visible only to specific player types—namely, the Cheese players. 
+### Periodic Generation of SkillBalls
+SkillBalls are spawned at regular intervals throughout the game to ensure a dynamic and engaging environment. The generation process is controlled by a coroutine that refreshes the availability of SkillBalls every 60 seconds.
+```
+IEnumerator SpawnSkillBallsPeriodically()
+{
+    while (true)
+    {
+        GenerateSkillBalls();
+        yield return new WaitForSeconds(60);
+    }
+}
+```
+### Dynamic SkillBall Creation
+During each cycle, the GenerateSkillBalls function is triggered, which manages the instantiation of new SkillBalls at predetermined spawn points across the game map. Each spawn involves selecting a SkillBall type at random from a predefined list of prefabs.
+```
+void GenerateSkillBalls()
+{
+    if (PhotonNetwork.IsMasterClient)
+    {
+        DeleteExistingSkillBalls();
+        foreach (Transform spawnPoint in skillPointTf)
+        {
+            int skillType = Random.Range(0, skillBallPrefabs.Length);
+            var skillBall = PhotonNetwork.Instantiate(skillBallPrefabs[skillType].name, spawnPoint.position, Quaternion.identity);
+            skillBalls.Add(skillBall);
+        }
+    }
+}
+```
+### Only Visibility for Cheese Players
+A key feature of this system is that SkillBalls are made visible only to Cheese players.  This is achieved through the SetupHumanCamera function, which adjusts the main camera's culling mask for Human players to prevent them from seeing the SkillBalls.
+```
+void SetupHumanCamera(GameObject playerObject)
+{
+    if (_vc != null)
+    {
+        Camera mainCamera = Camera.main;
+        if (mainCamera != null)
+        {
+            int skillBallsLayer = LayerMask.NameToLayer("Skillballs");
+            mainCamera.cullingMask &= ~(1 << skillBallsLayer);
+        }
+    }
+}
+```
 ## RPCs
