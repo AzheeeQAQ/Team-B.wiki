@@ -20,7 +20,7 @@ Documentation Updates: If applicable, document any changes to project documentat
 
 By following these guidelines, you contribute to the project's codebase in a structured and collaborative manner, fostering a culture of quality and continuous improvement.
 
-### New Skill Guidelines
+### Pull Request for New Skill Guidelines
 1. Skill Description: Clearly define the new skill, including its name, skill icon, function, and how it is activated within the game. Explain how this skill interacts with existing game elements and mechanics. Include any dependencies or conflicts with other skills or game systems.
 2. Balance Assurance: Assess the potential impacts of the new skill on game balance.  Consider how it might affect player strategies and overall gameplay dynamics. Describe any necessary adjustments or tweaks to the skill to maintain balance.  This might include limitations on usage, cooldowns, or modifications to its potency in different contexts.
 3. Testing and Validation: Outline detailed plans for testing the new skill in various game scenarios.   Specify both automated and manual testing strategies to cover functionality, integration, and balance.   Provide results from initial tests, highlighting any issues encountered and the adjustments made to resolve them.   Ensure the skill functions as intended without introducing bugs or exploits.
