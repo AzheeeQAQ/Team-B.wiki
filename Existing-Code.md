@@ -8,6 +8,6 @@
 5. Useful script - Located `../Assets/Script/Gamemanager` folder
 
 ### Modelling Section:
-1. [The MVB and characeter modelling](https://github.com/Jordan-Teaching-Technologist/Team-B/wiki/Modelling-Stuff)
+
 
 ### For further contribution please ready all the content above and see
