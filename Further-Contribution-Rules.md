@@ -29,4 +29,4 @@ By following these guidelines, you contribute to the project's codebase in a str
 ## Modeling section:
 ### Modelling rule
 1. Clear the history of all modeling and bake the high model with the low model to reduce the scene size.
-
+2. If the new areas integrated to the exist game model, you should update the mini-map source map by replace the [image](https://github.com/Jordan-Teaching-Technologist/Team-B/tree/main/Assets/Resources/Images) and update the new world size in the [controller](https://github.com/Jordan-Teaching-Technologist/Team-B/blob/main/Assets/Scripts/Gamemanager/MiniMapController.cs) line 22 & 23.
