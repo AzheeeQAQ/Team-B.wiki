@@ -15,6 +15,8 @@ Please read these documents as a reference to understand the existing code to ai
 
 [Further Contribution Rules](https://github.com/Jordan-Teaching-Technologist/Team-B/wiki/Further-Contribution-Rules)
 
+[Visualized Smell](https://github.com/Jordan-Teaching-Technologist/Team-B/wiki/Visualized-Smell)
+
 
 Useful Official References:
 
