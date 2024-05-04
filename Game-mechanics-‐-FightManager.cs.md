@@ -71,7 +71,7 @@ The game ending conditions are also managed by the `FightManager` script, monito
 * When the target score reaches 0, indicating that all Cheese players have been defeated, the game ends.
 #### Handle Game End:
 * The `HandleGameEnd` method is called when either the countdown timer reaches 0 or the target score reaches 0.
-* This method takes a boolean parameter `isHumanWin` to determine the outcome of the game. If `isHumanWin` is true, it means the Human players have won; otherwise, the Cheese players have won.
+* This method takes a boolean parameter `isHumanWin` to determine the outcome of the game. If `isHumanWin` is true, it means the Human players have won; otherwise, the Cheese players have won. After that, clear all players' `customPerporties` for the next round game.
 * The method closes all UI elements, displays the appropriate win or loss UI based on the outcome, and ends the game for the local player by invoking the `endGame` method on the appropriate player controller.
 * Finally, the method sets the cursor to be visible and unlocks its movement.
 ### Sample Code
@@ -101,6 +101,19 @@ private void HandleGameEnd(bool isHumanWin)
 
     _gameOver = true;
     _isHumanWin = isHumanWin;
+
+    if (PhotonNetwork.IsMasterClient)
+    {
+        var players = PhotonNetwork.PlayerList;
+        foreach (var player in players)
+        {
+            Hashtable propsToRemove = new Hashtable
+            {
+                {"PlayerType", null}
+            };
+            player.SetCustomProperties(propsToRemove);
+        }
+    }
 
     photonView.RPC("EndGame", RpcTarget.All, isHumanWin);
 }
@@ -207,3 +220,9 @@ void SetupHumanCamera(GameObject playerObject)
 }
 ```
 ## RPCs
+There are several RPCs in the FightManager, mainly used to control the countdown and display UI.
+
+`private void UpdateCountdownTimerRPC(float newTimer)` used for setting countdownTimer for all player.
+
+`private void EndGame(bool isHumanWin)` used for showing the Ui when the game end.
+
