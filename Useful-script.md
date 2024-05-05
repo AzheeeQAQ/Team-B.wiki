@@ -24,3 +24,11 @@ public void AddPlayerIcon(GameObject player)
 }
 
 ```
+
+## Time Manager
+[TimeManager](https://github.com/Jordan-Teaching-Technologist/Team-B/blob/main/Assets/Scripts/Gamemanager/TimeManager.cs) is responsible for managing the countdown timer and displaying it in the UI. It handles the countdown timer functionality within the game. It updates the countdown timer text in the UI and plays audio cues when the timer reaches certain thresholds.
+
+### Methods
+* `Start`: Initializes the script by retrieving references to the required components.
+* `setIsCount(bool isCount)`: Sets the _iscount variable to enable or disable the countdown timer display.
+* `SetCountdownTimer(float countdownTimer)`: Updates the countdown timer text based on the provided countdown time. It also plays audio cues when the countdown timer reaches specific thresholds, such as the last 10 seconds.
