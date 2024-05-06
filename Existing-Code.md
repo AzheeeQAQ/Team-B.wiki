@@ -7,4 +7,4 @@
 4. [Useful script](https://github.com/Jordan-Teaching-Technologist/Team-B/wiki/Useful-script) - Located `../Assets/Script/Gamemanager` folder
 
 
-### For further contribution please ready all the content above and see
+### For further contribution please read all the documents above and reference [Further Contribution Rules](https://github.com/Jordan-Teaching-Technologist/Team-B/wiki/Further-Contribution-Rules)
