@@ -1,5 +1,3 @@
-This page reserved for Environment interactions
-
 ## Door Interaction
 The [DoorInteraction](https://github.com/Jordan-Teaching-Technologist/Team-B/blob/main/Assets/Scripts/Environment/DoorInteraction.cs) script manages the interaction between players and doors within the game environment. It controls the opening and closing of doors and triggers visual effects related to cheese presence.
 
